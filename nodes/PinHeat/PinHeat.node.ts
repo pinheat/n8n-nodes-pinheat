@@ -209,12 +209,26 @@ export class PinHeat implements INodeType {
 				}
 				out.push(...results.map((json) => ({ json, pairedItem: { item: i } })));
 			} catch (error) {
+				// PinHeat says what's wrong in one sentence, such as too few points. n8n keeps it out of sight
+				// under a general message for the status code, so it becomes the message here.
+				const said = (error.context?.data as IDataObject | undefined)?.error as string | undefined;
 				if (this.continueOnFail()) {
-					out.push({ json: { error: (error as Error).message }, pairedItem: { item: i } });
+					out.push({ json: { error: said ?? error.message }, pairedItem: { item: i } });
 					continue;
 				}
-				throw error instanceof NodeOperationError
-					? new NodeOperationError(this.getNode(), error, { itemIndex: i })
+				if (error instanceof NodeOperationError) {
+					throw new NodeOperationError(this.getNode(), error, { itemIndex: i });
+				}
+				throw said
+					? new NodeApiError(
+							this.getNode(),
+							{ message: said },
+							{
+								itemIndex: i,
+								message: said,
+								httpCode: String(error.httpCode),
+							},
+						)
 					: new NodeApiError(this.getNode(), error as JsonObject, { itemIndex: i });
 			}
 		}
@@ -252,7 +266,9 @@ async function runScan(ctx: IExecuteFunctions, i: number): Promise<IDataObject> 
 	if (matches.length !== 1) {
 		throw new NodeOperationError(
 			ctx.getNode(),
-			found.length ? 'Several businesses match, so no scan was started' : 'No such business on Google Maps',
+			found.length
+				? 'Several businesses match, so no scan was started'
+				: 'No such business on Google Maps',
 			{
 				itemIndex: i,
 				description: found.length

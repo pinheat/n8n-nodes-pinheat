@@ -79,6 +79,13 @@ async function run(params, places = [A], { reads = [scan], continueOnFail = fals
 	// Continue On Fail turns the error into an item.
 	r = await run({}, [], { continueOnFail: true });
 	assert.match(r.items[0].json.error, /No such business/);
+	// PinHeat's own sentence is what the user reads, not n8n's general one for the status code.
+	const broke = Object.assign(new Error('Payment required'), { httpCode: '402', context: { data: { error: 'This scan needs 9 points.' } } });
+	r = await run({ operation: 'get', scanId: ID }, [], { reads: [broke] });
+	assert.strictEqual(r.error.message, 'This scan needs 9 points.');
+	assert.strictEqual(r.error.httpCode, '402');
+	r = await run({ operation: 'get', scanId: ID }, [], { reads: [broke], continueOnFail: true });
+	assert.strictEqual(r.items[0].json.error, 'This scan needs 9 points.');
 	console.log('ok');
 })().catch((error) => {
 	console.error(error);
