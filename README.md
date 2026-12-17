@@ -38,7 +38,7 @@ The key can spend the points in your account. Keep it private, and delete it in 
 
 ## Usage
 
-**Scan > Run** needs the business name and city, its country and a keyword. Pick the grid size and the spacing between
+**Scan > Run** needs the business name and city (plus the street for a chain), its country and a keyword. Pick the grid size and the spacing between
 points: 1 km suits a city business, 3 to 5 km a service area.
 
 - A scan takes 1 to 5 minutes and the node waits for it. To go on at once, add **Options > Wait for Results**, turn it

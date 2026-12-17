@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-pinheat",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "n8n node for PinHeat: check where a business ranks on Google Maps from a grid of points around it, and which competitors rank above it.",
 	"license": "MIT",
 	"homepage": "https://pinheat.com/docs/n8n",

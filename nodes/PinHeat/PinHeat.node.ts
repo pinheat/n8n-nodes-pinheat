@@ -93,7 +93,8 @@ const properties: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: "e.g. Joe's Pizza New York",
+		placeholder: 'e.g. Franklin Barbecue Austin',
+		description: 'Add the street if the business has several locations',
 		displayOptions: show(['business', 'scan'], ['search', 'run']),
 	},
 	{
