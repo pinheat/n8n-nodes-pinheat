@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-pinheat.pinHeat",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Analytics"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://pinheat.com/docs/n8n" }],
+		"primaryDocumentation": [{ "url": "https://pinheat.com/docs/n8n" }]
+	}
+}
